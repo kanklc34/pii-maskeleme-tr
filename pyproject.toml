@@ -1,0 +1,22 @@
+[project]
+name = "pii-maske"
+version = "0.5.0"
+description = "Türkçe metinlerde kalıplı kişisel verileri (telefon, TC kimlik, e-posta) regex ile bulup maskeleyen araç"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []          # çekirdek araç yalnızca standart kütüphane kullanır
+
+[project.optional-dependencies]
+veri = ["datasets", "huggingface_hub"]   # scripts/veri_indir.py için
+test = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]       # `pip install -e .` yapmadan da pytest çalışsın
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
