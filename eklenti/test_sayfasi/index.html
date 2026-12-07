@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><title>test</title>
+<textarea id="ta" rows="3" cols="60"></textarea>
+<div id="ce" contenteditable="true" style="border:1px solid #888;min-height:40px"></div>
+<div id="pm" style="border:1px solid #888;min-height:40px"></div>
+<input id="inp" size="60">
+<script>
+// Quill benzeri: kendi paste işleyicisi (preventDefault + metni kendisi ekler)
+document.getElementById('ce').addEventListener('paste', e => { e.preventDefault(); const t = e.clipboardData.getData('text/plain'); document.execCommand('insertText', false, t); });
+window.sonOlaylar = []; document.addEventListener('paste', e => window.sonOlaylar.push({guvenilir: e.isTrusted, veri: e.clipboardData.getData('text/plain')}));
+</script>
+<script src="pm.bundle.js"></script></html>

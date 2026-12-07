@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>PII Maske</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="36" height="36">
+    <div>
+      <h1>PII Maske</h1>
+      <p class="alt">Yapıştırırken kişisel verileri maskeler</p>
+    </div>
+  </header>
+
+  <section class="satir">
+    <label for="etkin" class="baslik">Koruma</label>
+    <label class="anahtar">
+      <input type="checkbox" id="etkin" role="switch">
+      <span class="kaydirici" aria-hidden="true"></span>
+      <span id="etkinMetin" class="etkin-metin"></span>
+    </label>
+  </section>
+
+  <fieldset>
+    <legend>T.C. kimlik no doğrulama modu</legend>
+    <label class="mod">
+      <input type="radio" name="mod" value="baglam">
+      <span><b>Bağlam</b> (önerilen)
+        <small>Sağlama toplamını geçen ya da yanında "TC, kimlik, nüfus" gibi bir ipucu olan 11 haneli sayıyı maskeler.</small></span>
+    </label>
+    <label class="mod">
+      <input type="radio" name="mod" value="saglama">
+      <span><b>Sağlama</b> (sıkı)
+        <small>Yalnızca sağlama toplamını geçen sayıyı maskeler. Yanlış alarm azdır, kaçırma artabilir.</small></span>
+    </label>
+    <label class="mod">
+      <input type="radio" name="mod" value="bicim">
+      <span><b>Biçim</b> (gevşek)
+        <small>11 haneli her sayıyı maskeler. Sipariş numarası gibi sayılar da gider.</small></span>
+    </label>
+  </fieldset>
+
+  <section>
+    <label for="deneme" class="baslik">Burada deneyin</label>
+    <textarea id="deneme" rows="3" spellcheck="false" placeholder="Bir metin yazın ya da yapıştırın"></textarea>
+    <button type="button" id="ornek">Örnek yükle</button>
+    <div class="cikti-etiket">Sohbete giden metin:</div>
+    <pre id="cikti" aria-live="polite"></pre>
+  </section>
+
+  <footer>
+    <p>Metin cihazınızdan çıkmaz; hiçbir sunucuya gönderilmez.</p>
+    <p>Bu tarayıcıda maskelenen toplam: <b id="toplam">0</b></p>
+    <p class="kapsam">Çalıştığı siteler: ChatGPT, Claude, Gemini. Ad-soyad ve adres maskelenmez.</p>
+  </footer>
+
+  <script src="maske.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

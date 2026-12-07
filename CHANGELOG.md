@@ -1,5 +1,10 @@
 # Değişiklik Günlüğü
 
+## Tarayıcı eklentisi (eklenti/)
+- Yapıştırılan metni sohbet sitelerine gitmeden maskeleyen Chrome/Edge eklentisi; kalıplar `eklenti/maske.js` içinde
+- JavaScript sürümü Python sürümüyle 3197 metin üzerinde karşılaştırılır (`scripts/esdeger_veri_uret.py`, `eklenti/test/`)
+- Python paketinin davranışı değişmedi
+
 ## 0.5.0
 - Canlı demo: `python -m pii_maske.demo`
 - Ölçüm: bulunamayan e-postanın içinde kalan telefon yanlış alarmları ayrı sınıflanır

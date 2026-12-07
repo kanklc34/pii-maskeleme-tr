@@ -1,6 +1,6 @@
 # pii-maskeleme-tr
 
-Türkçe metinlerde **kalıplı** kişisel verileri (cep telefonu, T.C. kimlik numarası, e-posta) düzenli ifadelerle (regex) bulup maskeleyen küçük bir Python aracı. Aracın ne kadar doğru çalıştığını ölçen kod ve tarayıcıda çalışan bir demo da içerir. Doğal Dil İşlemeye Giriş dersi kapsamında geliştirilmiştir.
+Türkçe metinlerde **kalıplı** kişisel verileri (cep telefonu, T.C. kimlik numarası, e-posta) düzenli ifadelerle (regex) bulup maskeleyen küçük bir Python aracı. Aracın ne kadar doğru çalıştığını ölçen kod, tarayıcıda çalışan bir demo ve bir tarayıcı eklentisi de içerir. Doğal Dil İşlemeye Giriş dersi kapsamında geliştirilmiştir.
 
 ```text
 Ali 10000000146, 0532 123 45 67, ali@example.com
@@ -8,6 +8,15 @@ Ali 10000000146, 0532 123 45 67, ali@example.com
 ```
 
 Yalnızca standart kütüphane kullanır (ölçüm ve veri indirme betikleri için isteğe bağlı bağımlılıklar vardır).
+
+## Hızlı başlangıç (bilgisayar kurmadan)
+
+| Ne yapmak istiyorsunuz? | Nereden |
+|---|---|
+| Canlı demoyu tarayıcıda açmak (kurulum yok) | GitHub Pages: repo ayarlarında Pages açıldığında `…github.io/<repo-adı>/` adresi; ya da `web/index.html` dosyasını indirip çift tıklamak |
+| Tarayıcı eklentisini kurmak | **Releases** sayfasındaki `pii-maske-eklenti-*.zip`; kurulum adımları `eklenti/README.md` içinde |
+| Python paketini çalıştırmak | **Releases** sayfasındaki `pii-maskeleme-tr-paket-*.zip` ya da bu depoyu klonlamak |
+| Sunumdaki örnek metinler | `sunum/ORNEK_METINLER.md` (hepsi uydurma değerler) |
 
 ## Kurulum
 
@@ -35,6 +44,10 @@ maskele("Sipariş no 12345678901", tc_mod="bicim")
 ```
 
 Demo yalnızca kendi bilgisayarınızdan (127.0.0.1) erişilebilir; metin dışarı gönderilmez.
+
+## Tarayıcı eklentisi
+
+`eklenti/` klasörü, aynı kalıpların JavaScript karşılığını bir Chrome/Edge eklentisi olarak sunar: ChatGPT, Claude veya Gemini sohbet kutusuna yapıştırılan metindeki telefon, T.C. kimlik no ve e-posta, sohbete gitmeden önce maskelenir. Kurulum, sınırlar ve testler için `eklenti/README.md`.
 
 ## Nasıl çalışır?
 
@@ -103,4 +116,4 @@ Bu sonuçlar sentetik veriyle elde edilmiştir ve gerçek metne aynen genellenme
 ## Notlar
 
 - Kod, yapay zekâ desteğiyle geliştirilmiştir.
-- Lisans henüz seçilmemiştir. Başkalarıyla paylaşmadan önce bir lisans dosyası ekleyin.
+- Lisans: MIT (`LICENSE` dosyası).
